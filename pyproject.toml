@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Minimal models of reputation memory, deterrence, and productive rehabilitation"
 authors = [{name = "Aayush Kadam"}]
 requires-python = ">=3.10"
-dependencies = ["numpy>=1.24", "matplotlib>=3.7", "reportlab>=4.0", "pypdf>=5.0", "pypdfium2>=4.30"]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "matplotlib>=3.7", "reportlab>=4.0", "pypdf>=5.0", "pypdfium2>=4.30"]
 
 [project.optional-dependencies]
 test = ["pytest>=7.4"]
