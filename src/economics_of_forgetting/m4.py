@@ -70,13 +70,10 @@ def access(reputation: float, p: PlannerParameters) -> float:
 def misconduct_rate(phi: float, p: PlannerParameters) -> float:
     if p.misconduct_harm == 0.0:
         return 0.0
-    if phi >= 1.0 or p.good_signal <= p.threshold:
-        delay = math.inf
-    else:
-        # The canonical model updates in discrete periods.  Using the continuous
-        # relaxation for phi>0 but an integer delay at phi=0 creates a spurious
-        # discontinuity exactly at the planner boundary.
-        delay = float(recovery_time(phi, p.bad_record, p.threshold, p.good_signal))
+    # The canonical model updates in discrete periods. Use its crossing
+    # function for every admissible persistence, including R_0 >= threshold
+    # (delay zero) and phi=0, signal=threshold (delay one).
+    delay = float(recovery_time(phi, p.bad_record, p.threshold, p.good_signal))
     penalty = p.opportunity_value if math.isinf(delay) else p.opportunity_value * (1.0 - p.beta**delay)
     threshold = p.detection_probability * (penalty + p.direct_penalty)
     return float(np.clip(1.0 - threshold / p.private_benefit_max, 0.0, 1.0))
