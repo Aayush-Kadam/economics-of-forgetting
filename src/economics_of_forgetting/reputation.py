@@ -29,13 +29,20 @@ def continuous_recovery_time(phi: float, r0: float, threshold: float, signal: fl
 
 
 def recovery_time(phi: float, r0: float, threshold: float, signal: float) -> float:
-    """First integer t >= 0 for which R_t >= threshold."""
+    """First integer t >= 0 for which R_t >= threshold.
+
+    At zero persistence, R_1 equals the signal exactly; equality at the
+    threshold is sufficient. At positive persistence, starting below a
+    constant signal equal to the threshold never reaches it in finite time.
+    """
+    if not 0 <= phi <= 1:
+        raise ValueError("phi must lie in [0, 1]")
     if r0 >= threshold:
         return 0
+    if phi == 0:
+        return 1 if signal >= threshold else math.inf
     if signal <= threshold or phi == 1:
         return math.inf
-    if phi == 0:
-        return 1
     return int(math.ceil(continuous_recovery_time(phi, r0, threshold, signal)))
 
 
